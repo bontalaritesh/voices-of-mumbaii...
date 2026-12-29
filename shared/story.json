@@ -1,0 +1,40 @@
+[
+  {"title":"Home","steps":[
+    {"id":"mother","scene":"home","kind":"interact","at":[0,-2],"title":"Talk to Amma","prompt":"Amma asks Kavin to buy tea at the nearby shop.","line":"Please bring some tea from the shop, Kavin."},
+    {"id":"shop","scene":"town","kind":"speak","at":[-6.6,-1.25],"title":"Ask the shopkeeper for tea","prompt":"Tell the shopkeeper what Amma needs.","line":"Of course! Here is your tea.","terms":[["tea","chai","चाय","தேநீர்","சாய","चहा"],["want","please","give","need","buy","like","chahiye","चाहिए","दो","दीजिए","வேண்டும்","கொடுங்கள்","हवी"]]}
+  ]},
+  {"title":"New Friends","steps":[
+    {"id":"friends","scene":"town","kind":"interact","at":[-10.2,6.8],"title":"Meet the children","prompt":"The children are playing with a ball at the playground.","line":"Hello! Would you like to join our game?"},
+    {"id":"join","scene":"town","kind":"speak","at":[-10.2,6.8],"title":"Ask to join the game","prompt":"Try asking the children if you can play.","line":"Come play with us, Kavin!","terms":[["play","join","खेल","khel","விளையாட","खेळ"],["can","may","want","मैं","क्या","मुझे","நான்","मला","mi","main"]]}
+  ]},
+  {"title":"Mumbai Explorer","steps":[
+    {"id":"auto","scene":"town","kind":"ride","at":[1.4,1.45],"title":"Take an auto to the market","prompt":"Board the auto. Say take me to the market or select Ride.","line":"Let's take the auto through the neighborhood.","destination":"tea_stall"},
+    {"id":"arrival","scene":"town","kind":"ride_arrival","at":[-6.6,-1.25],"title":"Arrive at the market","prompt":"Ride to the market. If resuming here, board the auto again.","line":"The auto reaches the market.","destination":"tea_stall"},
+    {"id":"market","scene":"town","kind":"interact","at":[-6.6,-1.25],"title":"Explore the market","prompt":"Look around the tea stall and greet the shopkeeper.","line":"The market is busy today!"},
+    {"id":"station","scene":"town","kind":"interact","at":[2,-7.2],"title":"Visit the station","prompt":"Meet the station guide beside the platform.","line":"This is our local railway station."}
+  ]},
+  {"title":"School Life","steps":[
+    {"id":"teacher","scene":"school","kind":"interact","at":[0,-2.5],"title":"Meet your teacher","prompt":"Your teacher invites you to the class activity.","line":"Tell the class something you enjoyed exploring."},
+    {"id":"explain","scene":"school","kind":"speak","at":[0,-2.5],"title":"Share a thought with the class","prompt":"Describe a place you enjoyed visiting.","line":"Thank you for sharing your thought.","terms":[["station","market","beach","school","home","playground","स्टेशन","बाजार","समुद्र","स्कूल","घर","நிலைய","சந்தை","கடற்கரை","பள்ளி","बाजारात","शाळा"],["like","liked","went","visited","enjoy","enjoyed","good","गया","गई","पसंद","अच्छ","गेलो","आवड","போன","பிடித்","சென்ற","நல்ல"]]}
+  ]},
+  {"title":"The Coast","steps":[
+    {"id":"fisher","scene":"town","kind":"interact","at":[13.5,3.7],"title":"Meet a fisherman","prompt":"Visit the coastal jetty and hear about the fishing boats.","line":"We prepare our boats carefully before going out."},
+    {"id":"coast","scene":"town","kind":"speak","at":[13.5,3.7],"title":"Ask about the boats","prompt":"Ask the fisherman a question about the boats or fishing.","line":"We use these boats to fish along the coast.","terms":[["boat","boats","fish","fishing","नाव","मछली","मछुआ","படகு","மீன்","मासा"],["how","what","where","why","किस","क्या","कहाँ","कैसे","कित","எப்படி","என்ன","எங்கே"]]}
+  ]},
+  {"title":"The Warning","steps":[
+    {"id":"warning","scene":"town","kind":"interact","at":[11,0],"title":"Listen to the warning","prompt":"The sea looks unusual. A coastal guide calls everyone inland.","line":"The sea is changing. Move inland with your dog and follow the local guides."},
+    {"id":"bruno","scene":"town","kind":"dog","at":[11,0],"title":"Call Bruno close","prompt":"Call Bruno to follow you away from the shore.","line":"Bruno is close beside Kavin."},
+    {"id":"inland","scene":"town","kind":"visit","at":[-13,0],"title":"Move inland","prompt":"Follow the guide inland with Bruno.","line":"Kavin and Bruno reach the inland meeting point."}
+  ]},
+  {"title":"The Tsunami","steps":[
+    {"id":"wave","scene":"cinematic","kind":"cinematic","at":[0,0],"title":"The coast changes","prompt":"A large wave reaches the coast. Kavin holds Bruno close. The scene fades gently.","line":"After the wave, Kavin and Bruno wake aboard a damaged ship."}
+  ]},
+  {"title":"The Wrecked Ship","steps":[
+    {"id":"supplies","scene":"ship","kind":"interact","at":[-5,0],"title":"Find supplies","prompt":"Kavin and Bruno are the only known survivors aboard. Explore the deck and collect the emergency supplies.","line":"Kavin finds a water bottle and an emergency kit."},
+    {"id":"radio","scene":"ship","kind":"interact","at":[4,-1],"title":"Locate the radio","prompt":"Find the working radio on the bridge.","line":"The radio crackles to life."},
+    {"id":"location","scene":"ship","kind":"speak","at":[4,-1],"title":"Communicate your location","prompt":"Tell the radio team you are on a ship off the Mumbai coast.","line":"Rescue team, we hear you. Tell us what happened.","terms":[["mumbai","मुंबई","மும்பை"],["ship","boat","जहाज","जहाज़","கப்பல்"]]},
+    {"id":"happened","scene":"ship","kind":"speak","at":[4,-1],"title":"Explain what happened","prompt":"Tell the team that a big wave damaged the ship.","line":"We understand. Stay calm and keep your dog close.","terms":[["wave","tsunami","लहर","सुनामी","அலை","சுனாமி"],["ship","damaged","wreck","जहाज","टूटा","கப்பல்","சேத"]]},
+    {"id":"help","scene":"ship","kind":"speak","at":[4,-1],"title":"Ask for help","prompt":"Introduce yourself and ask the rescue team for help.","line":"My name is Kavin. I am on a damaged ship. My dog is with me. Please help us.","terms":[["help","rescue","मदद","बचाओ","உதவி","உதவ"],["dog","bruno","कुत्त","ब्रूनो","நாய்","ப்ரூனோ"]]},
+    {"id":"instructions","scene":"ship","kind":"listen","at":[4,-1],"title":"Listen to rescue instructions","prompt":"Listen to the radio team, then acknowledge the instructions.","line":"Stay on the stable deck, keep Bruno close, and keep the radio on. We are sending help."}
+  ]}
+]

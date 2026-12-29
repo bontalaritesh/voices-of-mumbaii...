@@ -1,0 +1,19 @@
+
+> mumbai-little-voices@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ land and dock are walkable, open water is not (2.5521ms)
+✔ buildings block the player footprint (0.6829ms)
+✔ eight ordered chapters contain valid playable objectives (3.5508ms)
+✔ story objectives are reachable in their scene (153.1182ms)
+✔ voice session follows speech phases and can be interrupted (1.9692ms)
+✔ navigation routes around buildings without crossing them (30.1259ms)
+✔ landmarks and auto stops are reachable around town buildings (119.7514ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 769.6347

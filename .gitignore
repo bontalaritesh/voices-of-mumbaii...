@@ -1,0 +1,14 @@
+node_modules/
+frontend/dist/
+.env
+*.sqlite*
+work/
+.venv/
+__pycache__/
+*.pyc
+backend/data/
+BACKUPS/
+RELEASE/
+.vercel/
+.env.*
+!.env.example

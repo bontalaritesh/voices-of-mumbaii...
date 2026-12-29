@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head>
+  <script type="module" src="/@vite/client"></script>
+<meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;font:14px system-ui}iframe{width:100%;height:85%;border:0}pre{white-space:pre-wrap}
+</style></head><body><iframe title="Game under test" src="/"></iframe><pre id="result">{
+  "hitIsBegin": true,
+  "before": {
+    "begin": {
+      "hidden": false,
+      "disabled": false,
+      "text": "Begin"
+    },
+    "intro": {
+      "hidden": false,
+      "text": "Mumbai\n    Little Voices,Big Adventure\n  \n  Begin"
+    },
+    "hud": {
+      "hidden": true,
+      "text": "MUMBAI · 01Coastal neighborhood"
+    },
+    "story-panel": {
+      "hidden": true,
+      "text": "CHAPTER 01 / 08 · HomeTalk to Amma\n    \n    \n      \n    \n  \n  \n  Amma asks Kavin to buy tea at the n"
+    },
+    "loading": null,
+    "backend-status": {
+      "hidden": false,
+      "text": "Backend connected"
+    },
+    "story-status": {
+      "hidden": false,
+      "text": ""
+    },
+    "voice-panel": {
+      "hidden": true,
+      "text": "Voice · HindiIdle\n    Speak\n    \n      \n    \n  \n  Cancel\n  \n    \n    Dismiss\n  \n  \n  Voice interacti"
+    }
+  },
+  "after": {
+    "begin": {
+      "hidden": false,
+      "disabled": false,
+      "text": "Begin"
+    },
+    "intro": {
+      "hidden": true,
+      "text": "Mumbai\n    Little Voices,Big Adventure\n  \n  Begin"
+    },
+    "hud": {
+      "hidden": false,
+      "text": "MUMBAI · 01Kavin’s home"
+    },
+    "story-panel": {
+      "hidden": false,
+      "text": "CHAPTER 01 / 08 · HomeTalk to Amma\n    \n    \n      \n    \n  \n  \n  Amma asks Kavin to buy tea at the n"
+    },
+    "loading": null,
+    "backend-status": {
+      "hidden": false,
+      "text": "Backend connected"
+    },
+    "story-status": {
+      "hidden": false,
+      "text": ""
+    },
+    "voice-panel": {
+      "hidden": false,
+      "text": "Voice · HindiIdle\n    Speak\n    \n      \n    \n  \n  Cancel\n  \n    \n    Dismiss\n  \n  \n  Voice interacti"
+    }
+  },
+  "errors": [],
+  "canvas": true
+}</pre>
+<script>
+const frame=document.querySelector('iframe'), result=document.querySelector('#result'), errors=[];
+frame.onload=async()=>{
+  const win=frame.contentWindow, doc=frame.contentDocument;
+  win.addEventListener('error',e=>errors.push(e.message));
+  win.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+  const pause=ms=>new Promise(r=>setTimeout(r,ms));
+  const snapshot=()=>Object.fromEntries(['begin','intro','hud','story-panel','loading','backend-status','story-status','voice-panel'].map(id=>{
+    const e=doc.getElementById(id); return [id,e?{hidden:e.hidden,disabled:e.disabled,text:e.textContent.trim().slice(0,100)}:null];
+  }));
+  for(let i=0;i<100 && (!doc.querySelector('#begin') || doc.querySelector('#begin').disabled);i++) await pause(100);
+  const before=snapshot();
+  const button=doc.querySelector('#begin'), rect=button.getBoundingClientRect();
+  const hit=doc.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+  const hitIsBegin=hit===button || button.contains(hit);
+  if(hitIsBegin) hit.click();
+  await pause(1000);
+  result.textContent=JSON.stringify({hitIsBegin,before,after:snapshot(),errors,canvas:!!doc.querySelector('#game canvas')},null,2);
+};
+</script>
+</body></html>

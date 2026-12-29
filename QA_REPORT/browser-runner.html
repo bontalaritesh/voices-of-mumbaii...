@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <script type="module" src="/@vite/client"></script>
+<meta charset="utf-8"><title>Game QA runner</title>
+<style>html,body{margin:0;height:100%;font:13px system-ui}iframe{width:100%;height:85%;border:0}pre{height:15%;overflow:auto;margin:0}</style>
+</head><body>
+<iframe title="Game under test" src="/"></iframe><pre id="results">Begin
+STEP 1 mother interact
+STEP 1 shop speak
+STEP 2 friends interact
+STEP 2 join speak
+STEP 3 auto ride
+STEP 3 arrival ride_arrival
+STEP 3 market interact
+STEP 3 station interact</pre>
+<script>
+// Serve a copy from the Vite frontend directory against an isolated mock backend.
+const frame=document.querySelector('iframe'), out=document.querySelector('#results');
+const events=[]; let last=-1, attempted=0, done=false, busy=false, frames=0, start=performance.now();
+function log(message) { events.push(message); out.textContent=events.join('\n'); }
+function tick() { frames++; if (!done) requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+const answers={shop:'I want tea please',join:'Can I play with you?',
+  explain:'I enjoyed the market',coast:'How do you use the boats?',
+  location:'We are on a ship near Mumbai',happened:'A wave damaged the ship',
+  help:'Please help me and my dog'};
+frame.addEventListener('load',()=>{
+  const win=frame.contentWindow, doc=frame.contentDocument;
+  win.addEventListener('error',e=>log('WINDOW ERROR '+e.message));
+  win.addEventListener('unhandledrejection',e=>log('REJECTION '+String(e.reason)));
+  const timer=setInterval(async ()=>{
+    if (busy || done) return;
+    busy=true;
+    try {
+      const begin=doc.querySelector('#begin');
+      if (!begin || begin.disabled) return;
+      if (!doc.querySelector('#intro').hidden) {
+        doc.querySelector('#speak-replies').checked=false; begin.click(); log('Begin'); return;
+      }
+      const response=await fetch('/api/story');
+      if (!response.ok) throw Error('Story HTTP '+response.status);
+      const state=await response.json(), objective=state.objective;
+      if (state.finished) {
+        done=true; clearInterval(timer);
+        log('FINISHED '+JSON.stringify({revision:state.revision,chapters:state.completed_chapters.length,
+          elapsedMs:Math.round(performance.now()-start),frames}));
+        return;
+      }
+      if (state.revision!==last) {
+        last=state.revision; attempted=0;
+        log('STEP '+state.chapter+' '+objective.id+' '+objective.kind);
+      }
+      const click=id=>{const b=doc.getElementById(id); if(b && !b.hidden && !b.disabled) b.click();};
+      if (objective.kind==='cinematic') { click('story-skip'); return; }
+      if (objective.kind==='visit' || objective.kind==='ride_arrival') {
+        if (!attempted) click('story-guide');
+        attempted++; return;
+      }
+      if (!attempted) { click('story-guide'); attempted++; return; }
+      if (objective.kind==='speak') {
+        const input=doc.querySelector('#voice-text');
+        input.value=answers[objective.id] || '';
+        doc.querySelector('#voice-form').requestSubmit();
+      } else click('story-action');
+      attempted++;
+      if (attempted>180) {
+        done=true; clearInterval(timer);
+        log('BLOCKED '+objective.id+' '+doc.querySelector('#story-status').textContent);
+      }
+    } catch(e) { log('ERROR '+String(e)); }
+    finally { busy=false; }
+  },1500);
+});
+</script>
+</body></html>

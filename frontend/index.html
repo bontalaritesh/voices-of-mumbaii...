@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Mumbai: Little Voices, Big Adventure</title>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-7h6v7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<div id="game"></div>
+<div id="loading" role="status"><span class="load-mark">◇</span> Preparing the neighborhood</div>
+<div id="top-actions">
+  <div id="backend-status" role="status" data-state="checking">Checking backend</div>
+  <button id="open-settings" class="icon-button" aria-label="Voice settings" title="Voice settings">
+    <svg class="icon"><use href="#i-settings"/></svg>
+  </button>
+</div>
+<section id="intro" aria-label="Start game">
+  <div class="intro-card">
+    <h1>Mumbai</h1>
+    <p class="subtitle">Little Voices,<br>Big Adventure</p>
+  </div>
+  <button id="begin">Begin</button>
+</section>
+<header id="hud" hidden>
+  <span class="home-mark"><svg class="icon"><use href="#i-home"/></svg></span>
+  <div><span>MUMBAI · 01</span><strong>Coastal neighborhood</strong></div>
+</header>
+<section id="story-panel" hidden aria-label="Story objective">
+  <div class="quest-heading">
+    <div><small id="story-chapter"></small><h2 id="story-title"></h2></div>
+    <progress id="quest-progress" max="8" value="1" aria-label="Chapter progress"></progress>
+    <button id="quest-toggle" class="icon-button" aria-label="Collapse quest" aria-expanded="true" aria-controls="quest-content" title="Collapse quest">
+      <svg class="icon"><use href="#i-chevron"/></svg>
+    </button>
+  </div>
+  <div id="quest-content">
+  <p id="story-prompt"></p>
+  <div id="story-bubble" hidden>
+    <svg class="story-avatar" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#ddab70"/>
+      <path d="M8 64 Q10 48 25 46 L39 46 Q54 48 57 64" fill="var(--shirt,#498b82)"/>
+      <path d="M26 41 L26 50 Q32 56 39 50 L39 40" fill="#ad6946"/>
+      <ellipse cx="17" cy="31" rx="4" ry="7" fill="#b87952"/>
+      <ellipse cx="47" cy="31" rx="4" ry="7" fill="#b87952"/>
+      <path d="M17 25 Q17 11 32 11 Q48 12 48 26 L46 37 Q43 48 32 49 Q20 47 18 36Z" fill="#c58a5f"/>
+      <path d="M16 28 Q12 14 22 10 Q30 3 42 9 Q53 13 48 29 L44 20 Q35 23 28 17 Q23 25 16 28Z" fill="#352a25"/>
+      <g fill="#f7dfbb"><ellipse cx="25" cy="30" rx="4" ry="5"/><ellipse cx="39" cy="30" rx="4" ry="5"/></g>
+      <g fill="#392a24"><ellipse cx="26" cy="30" rx="2.3" ry="3.7"/><ellipse cx="38" cy="30" rx="2.3" ry="3.7"/></g>
+      <path d="M22 24 Q25 22 29 24 M35 24 Q39 22 42 24" fill="none" stroke="#392a24" stroke-width="2" stroke-linecap="round"/>
+      <path d="M28 39 Q32 43 37 38" fill="none" stroke="#824933" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div><strong id="story-speaker"></strong><p id="story-line" aria-live="polite"></p>
+      <button id="dialogue-next" class="text-button" title="Dismiss dialogue">Next</button></div>
+  </div>
+  <div class="story-actions">
+    <button id="story-guide">Guide me</button>
+    <button id="story-action">Interact</button>
+    <button id="story-listen">Listen</button>
+  </div>
+  <p id="story-status" role="status" aria-live="polite"></p>
+  <button id="story-retry" hidden>Retry connection</button>
+  </div>
+</section>
+<div id="story-cinematic" hidden><p>Hold Bruno close…</p><button id="story-skip">Continue scene</button></div>
+<section id="story-ending" hidden aria-label="Story ending">
+  <p>My name is Kavin. I am on a damaged ship. My dog is with me. Please help us.</p>
+  <p>Radio · Stay on the stable deck, keep Bruno close, and keep the radio on. We are sending help.</p>
+  <h2>THE ADVENTURE CONTINUES...</h2>
+</section>
+<aside id="help" hidden><p id="control-hint">Speak a command · Drag to turn</p><button id="reset">Reset</button></aside>
+<section id="voice-panel" hidden aria-label="Voice conversation">
+  <div class="voice-dock">
+    <span class="mic-mark"><svg class="icon"><use href="#i-mic"/></svg></span>
+    <div class="dock-label"><strong>Voice <span id="dock-language">· Hindi</span></strong><small id="dock-state">Idle</small></div>
+    <button id="mic">Speak</button>
+    <button id="voice-expand" class="icon-button" aria-label="Expand voice options" aria-expanded="false" aria-controls="voice-options" title="Voice options">
+      <svg class="icon"><use href="#i-chevron"/></svg>
+    </button>
+  </div>
+  <div class="voice-actions"><button id="voice-cancel" hidden>Cancel</button></div>
+  <div id="voice-reply" hidden>
+    <p id="voice-dialogue" aria-live="polite"></p>
+    <button id="voice-dismiss" class="text-button" aria-label="Dismiss voice reply">Dismiss</button>
+  </div>
+  <div id="voice-options" hidden>
+  <div class="voice-heading"><strong>Voice interaction</strong><span id="voice-mode">Connecting</span></div>
+  <label for="voice-language">Reply language</label>
+  <select id="voice-language">
+    <option value="hi-IN">Hindi</option><option value="ta-IN">Tamil</option>
+    <option value="en-IN">English</option><option value="mr-IN">Marathi</option>
+  </select>
+  <div class="voice-actions"><button id="voice-retry" hidden>Retry recognition</button><button id="voice-replay" hidden>Replay reply</button></div>
+  <p id="voice-phase" aria-live="polite">IDLE</p>
+  <small>Try “Go to the station” or “Bruno, come here”.</small>
+  <small>Speak close to the microphone. Avoid recording others.</small><p id="voice-status" role="status" aria-live="polite">Ready</p>
+  <label class="voice-check"><input id="speak-replies" type="checkbox" checked> Speak replies</label>
+  <details><summary>Accessibility · Type instead</summary>
+    <p>Optional movement controls are WASD, arrows, click to walk and Space to jump.</p>
+    <form id="voice-form"><input id="voice-text" maxlength="500" placeholder="Ask or give a command" required><button>Send</button></form>
+  </details>
+  <button id="language-help" hidden>Language help</button>
+  <p id="language-result" aria-live="polite"></p>
+  <div class="voice-actions">
+    <button id="learning-moment" hidden>Learning moment</button>
+    <button id="learning-open">Practice & words</button>
+  </div>
+  <a id="usage-link" href="/usage.html" target="_blank" rel="noopener" hidden>Usage dashboard</a>
+  </div>
+</section>
+<dialog id="learning-dialog" aria-labelledby="learning-title">
+  <div class="learning-heading"><h2 id="learning-title">Hindi practice</h2><button id="learning-close">Close</button></div>
+  <p>Explore at your own pace. Tamil explanations are included.</p>
+  <section id="moment-content" hidden>
+    <h3>From your conversation</h3>
+    <p><strong>You said</strong> <span id="moment-original"></span></p>
+    <p><strong>Understood</strong> <span id="moment-understood"></span></p>
+    <p><strong>Try saying</strong> <span id="moment-natural" lang="hi"></span></p>
+    <p id="moment-tamil" lang="ta"></p>
+    <button id="moment-audio">Listen example</button>
+    <button id="moment-practice">Practise aloud</button>
+  </section>
+  <button id="moment-translate" hidden>Translate this sentence to Hindi</button>
+  <p id="translated-example" lang="hi"></p>
+  <section>
+    <h3>Adventure practice</h3>
+    <small>Listen and repeat if you like. Speech practice checks the recognized meaning, not pronunciation accuracy.</small>
+    <label for="learning-phrase">Situation</label>
+    <select id="learning-phrase"></select>
+    <p id="phrase-natural" lang="hi"></p><p id="phrase-explanation" lang="ta"></p>
+    <p id="phrase-word"></p>
+  <button id="learn-word" hidden>Remember word</button>
+    <div class="voice-actions">
+      <button id="phrase-audio">Listen example</button>
+      <button id="phrase-speak">Practise aloud</button>
+    </div>
+    <form id="sentence-practice">
+      <label for="practice-text">Try your own sentence</label>
+      <input id="practice-text" maxlength="500" required placeholder="Write a sentence">
+      <button>Try sentence</button>
+    </form>
+    <button id="listening-start">Listening question</button>
+    <div id="listening-answers" hidden></div>
+  </section>
+  <button id="example-stop" hidden>Stop audio</button>
+  <p id="learning-feedback" role="status" aria-live="polite"></p>
+  <section><h3>Adventure progress</h3><p id="learning-stats"></p>
+    <small>These are activity counts, not a language proficiency assessment.</small>
+  </section>
+</dialog>
+<div id="stick" hidden aria-label="Touch movement"><i></i></div>
+<button id="jump" hidden>Jump</button>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
+

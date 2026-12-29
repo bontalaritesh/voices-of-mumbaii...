@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarvam usage</title></head>
+<body class="usage-page">
+<main><h1>Sarvam usage</h1><p>Development dashboard · <a href="/">Game</a></p>
+<button id="refresh">Refresh</button><p id="usage-note" role="status">Loading</p>
+<table><thead><tr><th>Model</th><th>Requests</th><th>Errors</th><th>Audio seconds</th><th>Characters</th><th>Input tokens</th><th>Output tokens</th><th>Estimated INR</th></tr></thead><tbody id="usage-rows"></tbody></table>
+<h2>Recent errors</h2><ul id="usage-errors"></ul>
+</main><script type="module" src="/src/voice/usageDashboard.ts"></script>
+</body></html>
+

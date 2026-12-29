@@ -1,0 +1,10 @@
+BACKUPS/
+RELEASE/
+.venv/
+node_modules/
+.env
+.env.*
+QA_REPORT/
+outputs/
+work/
+backend/data/
